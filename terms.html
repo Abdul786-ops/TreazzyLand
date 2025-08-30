@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - TreazzyLand Social Gaming</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        :root {
+            --primary: #FF6B35;
+            --secondary: #00A5E0;
+            --accent: #8AC926;
+            --dark: #1A1A2E;
+            --light: #F7F9FF;
+            --text: #2A2A3C;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --border-radius: 16px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding-top: 76px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 18px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--light);
+            text-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+        }
+        
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+        
+        /* Page content */
+        .page-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 55px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        /* Content cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0F1022 0%, #16162E 100%);
+            padding: 3.5rem 0 1.8rem;
+            margin-top: 70px;
+            color: #F7F9FF;
+        }
+        
+        footer h4, footer h5 {
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        footer a {
+            color: #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin-right: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-4px);
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        /* Alert styling */
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .alert-info {
+            background: rgba(0, 165, 224, 0.15);
+            color: var(--light);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Terms list styling */
+        .terms-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .terms-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .terms-list li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1.5em;
+            font-size: 1.2em;
+        }
+        
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button styling */
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.5);
+            background: linear-gradient(to right, var(--primary), #FF854D);
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .page-content {
+                padding: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.6rem;
+            }
+            
+            .content-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gamepad me-2"></i>Treazzy<span>Land</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+             <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Terms & Conditions Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="content-container">
+                <h2 class="text-center section-title">Terms & <span class="text-gradient">Conditions</span></h2>
+                <div class="content-card">
+                    <div class="alert alert-info">
+                        <strong>Last Updated:</strong> January 1, 2025
+                    </div>
+                    
+                    <p>Welcome to TreazzyLand! These Terms and Conditions govern your use of our social gaming platform. By accessing or using our services, you agree to be bound by these terms. Please read them carefully.</p>
+                    
+                    <h3 class="mb-4">1. Acceptance of Terms</h3>
+                    <p>By accessing or using TreazzyLand's website, games, or services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must not use our services.</p>
+                    
+                    <h3 class="mb-4">2. Eligibility</h3>
+                    <p>To use our services, you must:</p>
+                    <ul class="terms-list">
+                        <li>Be at least 18 years of age or the age of majority in your jurisdiction</li>
+                        <li>Have the legal capacity to enter into a binding agreement</li>
+                        <li>Not be prohibited from receiving our services under applicable laws</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">3. Account Registration</h3>
+                    <p>To access certain features of our platform, you may need to register for an account. When creating an account, you agree to:</p>
+                    <ul class="terms-list">
+                        <li>Provide accurate, current, and complete information</li>
+                        <li>Maintain and promptly update your account information</li>
+                        <li>Maintain the security of your password and accept all risks of unauthorized access</li>
+                        <li>Notify us immediately if you discover or suspect any security breaches related to your account</li>
+                        <li>Take responsibility for all activities that occur under your account</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">4. Social Gaming Nature</h3>
+                    <p>TreazzyLand is a social gaming platform for entertainment purposes only. You acknowledge and agree that:</p>
+                    <ul class="terms-list">
+                        <li>No real money gambling is offered on this platform</li>
+                        <li>Virtual currency or points have no real-world value and cannot be redeemed for cash</li>
+                        <li>No winnings from our games constitute real money or have any monetary value</li>
+                        <li>We do not facilitate or allow wagering with real currency</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">5. User Conduct</h3>
+                    <p>You agree not to engage in any of the following prohibited activities:</p>
+                    <ul class="terms-list">
+                        <li>Copying, distributing, or disclosing any part of the service in any medium</li>
+                        <li>Using any automated system to access the service in a manner that sends more request messages than a human could reasonably produce</li>
+                        <li>Transmitting spam, chain letters, or other unsolicited email</li>
+                        <li>Attempting to interfere with, compromise the system integrity or security, or decipher any transmissions</li>
+                        <li>Taking any action that imposes an unreasonable load on our infrastructure</li>
+                        <li>Uploading invalid data, viruses, worms, or other software agents</li>
+                        <li>Collecting or harvesting any personally identifiable information</li>
+                        <li>Impersonating another person or otherwise misrepresenting your affiliation with a person or entity</li>
+                        <li>Interfering with the proper working of the service</li>
+                        <li>Accessing any content through any technology or means other than those provided by the service</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">6. Intellectual Property Rights</h3>
+                    <p>The service and its original content, features, and functionality are owned by TreazzyLand and are protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
+                    <p>You may not modify, reproduce, distribute, create derivative works of, publicly display, or in any way exploit any of the content, software, or materials available on the service in whole or in part unless expressly authorized by us.</p>
+                    
+                    <h3 class="mb-4">7. Termination</h3>
+                    <p>We may terminate or suspend your account and bar access to the service immediately, without prior notice or liability, under our sole discretion, for any reason whatsoever and without limitation, including but not limited to a breach of the Terms.</p>
+                    <p>All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.</p>
+                    
+                    <h3 class="mb-4">8. Limitation of Liability</h3>
+                    <p>In no event shall TreazzyLand, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
+                    <ul class="terms-list">
+                        <li>Your access to or use of or inability to access or use the service</li>
+                        <li>Any conduct or content of any third party on the service</li>
+                        <li>Any content obtained from the service</li>
+                        <li>Unauthorized access, use, or alteration of your transmissions or content</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">9. Disclaimer</h3>
+                    <p>Your use of the service is at your sole risk. The service is provided on an "AS IS" and "AS AVAILABLE" basis. The service is provided without warranties of any kind, whether express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, non-infringement or course of performance.</p>
+                    
+                    <h3 class="mb-4">10. Governing Law</h3>
+                    <p>These Terms shall be governed and construed in accordance with the laws, without regard to its conflict of law provisions.</p>
+                    <p>Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect.</p>
+                    
+                    <h3 class="mb-4">11. Changes to Terms</h3>
+                    <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+                    <p>By continuing to access or use our service after any revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, you are no longer authorized to use the service.</p>
+                    
+                    <h3 class="mb-4">12. Contact Information</h3>
+                    <p>If you have any questions about these Terms, please contact us at:</p>
+                    <p>
+                        TreazzyLand Support Team<br>
+                        Email: support@treazzyland.com<br>
+                        Phone: +1 (555) 123-4567<br>
+                        Address: 123 Gaming Street, Entertainment City, EC 12345
+                    </p>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="index.html" class="btn btn-primary me-3">Back to Home</a>
+                    <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">TreazzyLand</h4>
+                    <p class="mb-4">The premier destination for social gaming entertainment. Play responsibly for enjoyment only.</p>
+                    <div class="footer-notice">
+                        <p class="mb-0"><strong>Important Notice:</strong> This website's content is intended for individuals aged 18 years or older. TreazzyLand is a social platform providing complimentary games for entertainment. No real currency is involved—players cannot wager, win, or exchange actual money through gameplay. Please note that progress or achievements on this site do not indicate or guarantee success in real-money gambling activities.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Responsible Play</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.gamblingtherapy.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>Gambling Therapy</text></svg>" alt="Gambling Therapy Organization" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GambleAware</text></svg>" alt="GambleAware Initiative" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GamStop</text></svg>" alt="GamStop Service" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="play.html">Game Library</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Legal Information</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+                        <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="disclaimer.html">Disclaimer</a></li>
+                        <li class="mb-2"><a href="#responsible">Responsible Play</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Connect With Us</h5>
+                    <div class="d-flex mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Contact Support</h5>
+                        <p class="small mb-1">Email: support@treazzyland.com</p>
+                        <p class="small">We typically respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center copyright">
+                <p>&copy; 2025 TreazzyLand. All rights reserved. This is a social gaming website for entertainment purposes only. No real money wagering is involved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

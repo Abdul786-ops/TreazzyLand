@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TreazzyLand - Premium Social Gaming Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #00A5E0;
+            --accent: #8AC926;
+            --dark: #1A1A2E;
+            --light: #F7F9FF;
+            --text: #2A2A3C;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --border-radius: 16px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 18px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--light);
+            text-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+        }
+        
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(255, 107, 53, 0.25), transparent 35%),
+                        radial-gradient(circle at bottom left, rgba(0, 165, 224, 0.25), transparent 35%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            padding-top: 90px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.5);
+            background: linear-gradient(to right, var(--primary), #FF854D);
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff !important;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 55px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .game-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 107, 53, 0.5);
+        }
+        
+        .game-iframe-container {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 35px 0;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        footer {
+            background: #0F1022;
+            padding: 70px 0 35px;
+            margin-top: 70px;
+        }
+        
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            margin-right: 12px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-6px);
+        }
+        
+        /* Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow {
+            text-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+        }
+        
+        .page-content {
+            padding: 110px 0;
+            min-height: 70vh;
+        }
+        
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        
+        .content-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        /* Age verification modal */
+        .age-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .age-content {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            padding: 45px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 550px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Cookie consent banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            padding: 24px;
+            box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35);
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        /* Hero image styling */
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transform: perspective(800px) rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image:hover {
+            transform: perspective(800px) rotateY(0) rotateX(0);
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.3), rgba(0, 165, 224, 0.3));
+            z-index: 1;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .hero-image-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2;
+            text-align: center;
+        }
+        
+        /* Custom shapes in hero */
+        .custom-shape {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.15);
+            top: 10%;
+            right: 5%;
+            animation: pulse 8s infinite alternate;
+        }
+        
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 165, 224, 0.15);
+            bottom: 20%;
+            left: 5%;
+            transform: rotate(45deg);
+            animation: pulse 6s infinite alternate;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: rgba(138, 201, 38, 0.15);
+            top: 50%;
+            left: 10%;
+            animation: pulse 10s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 0.3; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .hero-image {
+                transform: none;
+                margin-top: 40px;
+            }
+            
+            .hero-image:hover {
+                transform: none;
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0F1022 0%, #16162E 100%);
+            padding: 3.5rem 0 1.8rem;
+            color: #F7F9FF;
+        }
+        
+        footer h4, footer h5 {
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        footer a {
+            color: #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin-right: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-4px);
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .about-section {
+            background: #14142A;
+            padding: 4.5rem 0;
+            color: #e9ecef;
+        }
+        
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .accordion-button {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .accordion-body {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: none;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .alert-dark {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body data-theme="treazzy" data-site="social-gaming">
+    <!-- Age Verification Modal -->
+    <div id="age-modal" class="age-modal">
+        <div class="age-content">
+            <h2 class="mb-4">Age Confirmation</h2>
+            <p class="mb-4">You need to be 18 years or older to explore our social gaming platform.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary" onclick="verifyAge(true)">I'm 18 or above</button>
+                <button class="btn btn-outline-light" onclick="verifyAge(false)">I'm below 18</button>
+            </div>
+            <p class="mt-4 small">TreazzyLand provides social gaming entertainment exclusively. No real currency gambling occurs on our platform.</p>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner" style="display: none;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0">We utilize cookies to improve your browsing experience. Continuing to use this site indicates your acceptance of our cookie policy.</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-sm btn-primary" onclick="acceptCookies()">Accept</button>
+                    <button class="btn btn-sm btn-outline-light" onclick="document.getElementById('cookie-banner').style.display = 'none'">Decline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gamepad me-2"></i>Treazzy<span>Land</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="custom-shape shape-1"></div>
+            <div class="custom-shape shape-2"></div>
+            <div class="custom-shape shape-3"></div>
+            
+            <div class="container hero-content">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-3 fw-bold mb-4">Social Gaming <span class="text-gradient">Adventure</span></h1>
+                        <p class="lead mb-4">Experience entertainment at TreazzyLand - the premier social gaming destination with no real money involvement. Discover thrilling games, connect with fellow players, and enjoy memorable moments!</p>
+                        <div class="alert alert-dark mb-4">
+                            <i class="fas fa-info-circle me-2"></i> TreazzyLand is a social gaming platform designed for entertainment purposes. No real money wagering occurs.
+                        </div>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="play.html" class="btn btn-primary">Explore Games</a>
+                            <a href="#features" class="btn btn-outline-light">Discover More</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-image floating">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#00A5E0;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00A5E0;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8AC926;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="600" height="400" fill="#1A1A2E" rx="20" ry="20"/>
+                                <circle cx="150" cy="120" r="80" fill="url(#grad1)" opacity="0.8"/>
+                                <circle cx="450" cy="150" r="70" fill="url(#grad2)" opacity="0.8"/>
+                                <rect x="200" y="180" width="200" height="120" rx="15" fill="#8AC926" opacity="0.7"/>
+                                <polygon points="300,100 350,180 250,180" fill="#F7F9FF" opacity="0.9"/>
+                                <circle cx="300" cy="240" r="30" fill="#FF6B35" opacity="0.9"/>
+                                <rect x="250" y="280" width="100" height="40" rx="10" fill="#00A5E0" opacity="0.8"/>
+                            </svg>
+                            <div class="hero-image-content">
+                                <h4 class="mb-0">TreazzyLand Experience</h4>
+                                <p class="mb-0">Where gaming meets adventure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title mb-4">About TreazzyLand</h2>
+                    <p class="lead mb-4">TreazzyLand creates themed social games tailored for casual players who appreciate quick and engaging experiences. Our games focus on simplicity, vibrant visuals, and self-contained gameplay, completely free from gambling elements. Our expanding collection of light, accessible titles is designed for brief moments of enjoyment. All games are complimentary and intended for users aged 18 and above.</p>
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i> All our gaming experiences are crafted purely for entertainment and contain no real-money gambling features.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Why Select TreazzyLand</h2>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-dice"></i>
+                            </div>
+                            <h4>Premium Social Entertainment</h4>
+                            <p>Access numerous high-quality social gaming experiences from leading developers featuring impressive visuals and engaging mechanics.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h4>Daily Rewards & Bonuses</h4>
+                            <p>Receive daily login incentives. The more you play, the more rewards you accumulate! All bonuses are for entertainment purposes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h4>Secure Environment</h4>
+                            <p>Your security is our main concern. We employ advanced protection measures to safeguard your information. No financial transactions occur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Preview Section -->
+        <section class="py-5 bg-dark">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Featured Social Experiences</h2>
+                <div class="alert alert-warning text-center mb-5">
+                    <i class="fas fa-exclamation-triangle me-2"></i> <strong>Notice:</strong> These are social gaming experiences for entertainment purposes only. No real money wagering is involved.
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231A1A2E'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F7F9FF'>Mystic Journey</text><circle cx='100' cy='80' r='30' fill='%23FF6B35' opacity='0.7'/><rect x='250' y='60' width='80' height='80' rx='10' fill='%2300A5E0' opacity='0.7'/></svg>" class="img-fluid" alt="Mystic Journey Game Preview">
+                            <div class="p-4">
+                                <h4>Mystic Journey</h4>
+                                <p>Embark on an enchanting adventure with this captivating social game featuring special bonuses.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231A1A2E'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F7F9FF'>Gem Expedition</text><polygon points='320,80 360,120 320,160 280,120' fill='%238AC926' opacity='0.7'/><circle cx='150' cy='150' r='40' fill='%2300A5E0' opacity='0.7'/></svg>" class="img-fluid" alt="Gem Expedition Game Preview">
+                            <div class="p-4">
+                                <h4>Gem Expedition</h4>
+                                <p>Search for concealed treasures in this exploration-themed social experience with progressive rewards.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="game-card">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'><rect width='400' height='250' fill='%231A1A2E'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%23F7F9FF'>Cyber Nexus</text><rect x='80' y='60' width='120' height='60' rx='10' fill='%23FF6B35' opacity='0.7'/><circle cx='280' cy='140' r='40' fill='%238AC926' opacity='0.7'/></svg>" class="img-fluid" alt="Cyber Nexus Game Preview">
+                            <div class="p-4">
+                                <h4>Cyber Nexus</h4>
+                                <p>Experience tomorrow with this futuristic social game showcasing dazzling visual effects.</p>
+                                <a href="play.html" class="btn btn-sm btn-primary">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="play.html" class="btn btn-primary">View All Experiences</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title">Common Questions</h2>
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-8">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Does this platform involve real money?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        No, TreazzyLand is a social gaming website exclusively for entertainment. No real money wagering occurs, and you cannot win actual currency or prizes.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Is there an age requirement to play?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes, you must be at least 18 years old to access and enjoy games on our social gaming platform.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How is my personal information handled?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        We prioritize your privacy. Advanced security protocols protect your personal data. Consult our Privacy Policy for comprehensive details.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+   <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">TreazzyLand</h4>
+                    <p class="mb-4">The premier destination for social gaming entertainment. Play responsibly for enjoyment only.</p>
+                    <div class="footer-notice">
+                        <p class="mb-0"><strong>Important Notice:</strong> This website's content is intended for individuals aged 18 years or older. TreazzyLand is a social platform providing complimentary games for entertainment. No real currency is involved—players cannot wager, win, or exchange actual money through gameplay. Please note that progress or achievements on this site do not indicate or guarantee success in real-money gambling activities.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Responsible Play</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.gamblingtherapy.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>Gambling Therapy</text></svg>" alt="Gambling Therapy Organization" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GambleAware</text></svg>" alt="GambleAware Initiative" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GamStop</text></svg>" alt="GamStop Service" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="play.html">Game Library</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Legal Information</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+                        <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="disclaimer.html">Disclaimer</a></li>
+                        <li class="mb-2"><a href="#responsible">Responsible Play</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Connect With Us</h5>
+                    <div class="d-flex mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Contact Support</h5>
+                        <p class="small mb-1">Email: support@treazzyland.com</p>
+                        <p class="small">We typically respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center copyright">
+                <p>&copy; 2025 TreazzyLand. All rights reserved. This is a social gaming website for entertainment purposes only. No real money wagering is involved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Age verification function
+        function verifyAge(isAdult) {
+            if (isAdult) {
+                document.getElementById('age-modal').style.display = 'none';
+                // Show cookie banner after age verification
+                setTimeout(function() {
+                    document.getElementById('cookie-banner').style.display = 'block';
+                }, 2000);
+            } else {
+                alert('You need to be at least 18 years old to access this platform.');
+                window.location.href = 'https://www.google.com';
+            }
+        }
+        
+        // Cookie consent function
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            // Set a cookie to remember the consent
+            document.cookie = "cookieConsent=true; max-age=2592000; path=/"; // 30 days
+        }
+        
+        // Check if user has already verified age
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('ageVerified')) {
+                document.getElementById('age-modal').style.display = 'none';
+            }
+            
+            // Check if cookie consent was already given
+            if (document.cookie.indexOf('cookieConsent=true') === -1) {
+                // Show cookie banner after a delay if age is verified
+                setTimeout(function() {
+                    document.getElementById('cookie-banner').style.display = 'block';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

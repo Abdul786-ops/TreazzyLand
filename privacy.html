@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - TreazzyLand Social Gaming</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        :root {
+            --primary: #FF6B35;
+            --secondary: #00A5E0;
+            --accent: #8AC926;
+            --dark: #1A1A2E;
+            --light: #F7F9FF;
+            --text: #2A2A3C;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --border-radius: 16px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213E 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding-top: 76px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 18px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--light);
+            text-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+        }
+        
+        .navbar-brand span {
+            color: var(--accent);
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+        
+        /* Page content */
+        .page-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 55px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        /* Content cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0F1022 0%, #16162E 100%);
+            padding: 3.5rem 0 1.8rem;
+            margin-top: 70px;
+            color: #F7F9FF;
+        }
+        
+        footer h4, footer h5 {
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        footer a {
+            color: #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin-right: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-4px);
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .footer-notice {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        /* Alert styling */
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .alert-info {
+            background: rgba(0, 165, 224, 0.15);
+            color: var(--light);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Privacy list styling */
+        .privacy-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .privacy-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .privacy-list li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1.5em;
+            font-size: 1.2em;
+        }
+        
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button styling */
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.5);
+            background: linear-gradient(to right, var(--primary), #FF854D);
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .page-content {
+                padding: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.6rem;
+            }
+            
+            .content-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gamepad me-2"></i>Treazzy<span>Land</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+             <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="play.html">Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="privacy.html">Privacy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Privacy Policy Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="content-container">
+                <h2 class="text-center section-title">Privacy <span class="text-gradient">Policy</span></h2>
+                <div class="content-card">
+                    <div class="alert alert-info">
+                        <strong>Last Updated:</strong> January 1, 2025
+                    </div>
+                    
+                    <p>At TreazzyLand, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our social gaming platform. Please read this privacy policy carefully.</p>
+                    
+                    <h3 class="mb-4">1. Information We Collect</h3>
+                    <p>We may collect information about you in a variety of ways. The information we may collect includes:</p>
+                    
+                    <h4>Personal Data</h4>
+                    <ul class="privacy-list">
+                        <li>Email address</li>
+                        <li>First name and last name</li>
+                        <li>Phone number</li>
+                        <li>Date of birth (for age verification)</li>
+                        <li>Username and password</li>
+                    </ul>
+                    
+                    <h4>Derivative Data</h4>
+                    <p>Information our servers automatically collect when you access our platform, such as your IP address, browser type, operating system, access times, and pages viewed.</p>
+                    
+                    <h4>Mobile Device Data</h4>
+                    <p>Device information, such as your mobile device ID, model, manufacturer, and information about the location of your device, if you access the platform from a mobile device.</p>
+                    
+                    <h3 class="mb-4">2. Use of Your Information</h3>
+                    <p>Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the platform to:</p>
+                    <ul class="privacy-list">
+                        <li>Create and manage your account</li>
+                        <li>Provide and maintain our services</li>
+                        <li>Process transactions and send related information</li>
+                        <li>Send you technical notices, updates, security alerts, and support messages</li>
+                        <li>Respond to your comments, questions, and requests</li>
+                        <li>Monitor and analyze usage trends and preferences</li>
+                        <li>Prevent fraudulent transactions and monitor against theft</li>
+                        <li>Notify you of updates to our games and services</li>
+                        <li>Enable user-to-user communications</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">3. Disclosure of Your Information</h3>
+                    <p>We may share information we have collected about you in certain situations. Your information may be disclosed as follows:</p>
+                    
+                    <h4>By Law or to Protect Rights</h4>
+                    <p>If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.</p>
+                    
+                    <h4>Third-Party Service Providers</h4>
+                    <p>We may share your information with third parties that perform services for us or on our behalf, including payment processing, data analysis, email delivery, hosting services, customer service, and marketing assistance.</p>
+                    
+                    <h4>Business Transfers</h4>
+                    <p>We may share or transfer your information in connection with, or during negotiations of, any merger, sale of company assets, financing, or acquisition of all or a portion of our business to another company.</p>
+                    
+                    <h3 class="mb-4">4. Tracking Technologies</h3>
+                    
+                    <h4>Cookies and Web Beacons</h4>
+                    <p>We may use cookies, web beacons, tracking pixels, and other tracking technologies on the platform to help customize the platform and improve your experience. Most browsers are set to accept cookies by default.</p>
+                    
+                    <h4>Website Analytics</h4>
+                    <p>We may also partner with selected third-party vendors to allow tracking technologies and remarketing services on the platform through the use of first-party cookies and third-party cookies.</p>
+                    
+                    <h3 class="mb-4">5. Data Security</h3>
+                    <p>We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.</p>
+                    
+                    <h3 class="mb-4">6. Policy for Children</h3>
+                    <p>We do not knowingly solicit information from or market to children under the age of 18. If you become aware of any data we have collected from children under age 18, please contact us using the contact information provided below.</p>
+                    
+                    <h3 class="mb-4">7. Your Privacy Rights</h3>
+                    <p>Depending on your location, you may have the following rights regarding your personal information:</p>
+                    <ul class="privacy-list">
+                        <li>The right to access and receive a copy of your personal information</li>
+                        <li>The right to rectify or update your personal information</li>
+                        <li>The right to request erasure of your personal information</li>
+                        <li>The right to restrict or object to our processing of your personal information</li>
+                        <li>The right to data portability</li>
+                        <li>The right to withdraw consent</li>
+                    </ul>
+                    
+                    <h3 class="mb-4">8. Changes to This Privacy Policy</h3>
+                    <p>We may update this Privacy Policy from time to time in order to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                    
+                    <h3 class="mb-4">9. Contact Us</h3>
+                    <p>If you have questions or comments about this Privacy Policy, please contact us at:</p>
+                    <p>
+                        TreazzyLand Privacy Officer<br>
+                        Email: privacy@treazzyland.com<br>
+                        Phone: +1 (555) 123-4567<br>
+                        Address: 123 Gaming Street, Entertainment City, EC 12345
+                    </p>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="index.html" class="btn btn-primary me-3">Back to Home</a>
+                    <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4">TreazzyLand</h4>
+                    <p class="mb-4">The premier destination for social gaming entertainment. Play responsibly for enjoyment only.</p>
+                    <div class="footer-notice">
+                        <p class="mb-0"><strong>Important Notice:</strong> This website's content is intended for individuals aged 18 years or older. TreazzyLand is a social platform providing complimentary games for entertainment. No real currency is involved—players cannot wager, win, or exchange actual money through gameplay. Please note that progress or achievements on this site do not indicate or guarantee success in real-money gambling activities.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Responsible Play</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.gamblingtherapy.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>Gambling Therapy</text></svg>" alt="Gambling Therapy Organization" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GambleAware</text></svg>" alt="GambleAware Initiative" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank" class="me-3 mb-2">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23F7F9FF' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%231A1A2E'>GamStop</text></svg>" alt="GamStop Service" class="img-fluid" style="max-height: 30px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">Quick Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="play.html">Game Library</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Legal Information</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+                        <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="disclaimer.html">Disclaimer</a></li>
+                        <li class="mb-2"><a href="#responsible">Responsible Play</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="mb-4">Connect With Us</h5>
+                    <div class="d-flex mb-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Contact Support</h5>
+                        <p class="small mb-1">Email: support@treazzyland.com</p>
+                        <p class="small">We typically respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center copyright">
+                <p>&copy; 2025 TreazzyLand. All rights reserved. This is a social gaming website for entertainment purposes only. No real money wagering is involved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
